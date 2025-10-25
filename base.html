@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AliExpress Affiliate</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+<header>
+    <h1>AliExpress Affiliate Products</h1>
+    <nav class="actions">
+        <a href="{{ url_for('index') }}" class="btn">Home</a>
+        <a href="{{ url_for('privacy') }}" class="btn">Privacy Policy</a>
+        <a href="{{ url_for('terms') }}" class="btn">Terms</a>
+        <a href="{{ url_for('contact') }}" class="btn">Contact</a>
+
+        {% if session.get('is_admin') %}
+            <a href="{{ url_for('add_product') }}" class="btn">Add Product</a>
+            <a href="{{ url_for('logout') }}" class="btn logout">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn login">Admin Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for m in messages %}
+      <div class="notice">{{ m }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+<footer>
+<p style="color:#94a3b8; text-align:center; margin-top:20px;">
+Made by: TreasureLife | Contact: <a href="mailto:atheefk2007@gmail.com" style="color:#06b6d4;">atheefk2007@gmail.com</a>
+</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Treasure Life</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="admin-container">
+    <h2>Add New Product</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Product Name">
+        <input type="text" name="link" placeholder="Affiliate Link">
+        <input type="text" name="img" placeholder="Image URL">
+        <button type="submit">Add Product</button>
+    </form>
+    <p>{{ msg }}</p>
+</div>
+
+</body>
+</html>
